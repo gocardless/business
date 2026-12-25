@@ -1,5 +1,7 @@
 ## Upcoming
 
+- Fix `business_days_between` counting too few days when a holiday, an extra working date or a working day is given twice
+
 ## 3.2.0 - Nov 3, 2026
 
 - Advance `ActiveSupport::TimeWithZone`s whole days across DST boundaries #339

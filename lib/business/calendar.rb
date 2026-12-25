@@ -224,7 +224,7 @@ module Business
         day.downcase.strip[0..2].tap do |normalised_day|
           raise "Invalid day #{day}" unless DAY_NAMES.include?(normalised_day)
         end
-      end
+      end.uniq
       extra_working_dates_names = @extra_working_dates.map do |d|
         d.strftime("%a").downcase
       end
@@ -234,7 +234,7 @@ module Business
     end
 
     def parse_dates(dates)
-      (dates || []).map { |date| date.is_a?(Date) ? date : Date.parse(date) }
+      (dates || []).map { |date| date.is_a?(Date) ? date : Date.parse(date) }.uniq
     end
 
     # Internal method for assigning holidays from a calendar config.

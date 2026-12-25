@@ -604,6 +604,19 @@ RSpec.describe Business::Calendar do
                             extra_working_dates: extra_working_dates)
       end
 
+      context "with dates and days that are given twice" do
+        let(:calendar) do
+          described_class.new(name: "test",
+                              working_days: %w[mon Monday tue wed thu fri],
+                              holidays: holidays * 2,
+                              extra_working_dates: extra_working_dates * 2)
+        end
+        let(:date_1) { "Mon 9/6/2014" }
+        let(:date_2) { "Mon 23/6/2014" }
+
+        it { is_expected.to eq(7) }
+      end
+
       context "starting on a business day" do
         let(:date_1) { "Mon 2/6/2014" }
 
